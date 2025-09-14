@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plantel - Club Atlético Vélez Sarsfield</title>
+  <style>
+    :root{
+      --azul:#0033a0;
+      --azul-osc:#081f49;
+      --celeste:#007ad0;
+      --blanco:#ffffff;
+      --gris:#f5f7fb;
+      --texto:#1e293b;
+      --acento:#00a3e0;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;color:var(--texto);background:var(--gris)}
+    a{color:inherit}
+    img{max-width:100%;height:auto;display:block}
+
+    /* Estilos de la página principal para mantener consistencia */
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(8px);
+      background:rgba(11,45,107,.7);
+      color:var(--blanco);
+      border-bottom:1px solid rgba(255,255,255,.15)
+    }
+    .wrap{max-width:1100px;margin:auto;padding:0 16px}
+    .top{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:10px;align-items:center}
+    .escudo{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--azul),var(--celeste));display:grid;place-items:center;color:var(--blanco);font-weight:700}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:18px}
+    nav a{padding:8px 10px;border-radius:10px;text-decoration:none;opacity:.95}
+    nav a:hover{background:rgba(255,255,255,.12)}
+    .menu-btn{display:none}
+    @media (max-width: 820px){
+      nav ul{display:none}
+      .menu-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(255,255,255,.35);color:var(--blanco);border-radius:10px;padding:6px 10px}
+      .mobile-open nav ul{display:flex;flex-direction:column;gap:10px;padding:12px 0}
+      .top{flex-wrap:wrap;gap:12px}
+    }
+    section{padding:48px 0}
+    h2{font-size:clamp(22px,3vw,30px);margin:0 0 12px;color:var(--azul)}
+    .card{
+      background:var(--blanco);border:1px solid #e7ecf3;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(8,31,73,.05)
+    }
+    footer{padding:28px 0;color:#e5ecff;background:var(--azul-osc);text-align:center}
+    footer a{color:#b9e6ff}
+    .jugadores{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .jugador-card {
+      text-align: center;
+      padding: 12px;
+    }
+    .jugador-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--azul);
+    }
+    .jugador-card h3 {
+      margin: 8px 0 4px;
+      font-size: 1.1rem;
+    }
+    .jugador-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="wrap top">
+      <div class="brand">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Escudo_del_Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield.svg" alt="Escudo de Vélez Sarsfield" class="escudo" style="background:none;width:40px;height:40px;border-radius:0"/>
+        <strong>Vélez Sarsfield</strong>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">☰ Menú</button>
+      <nav id="nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#historia">Historia</a></li>
+          <li><a href="index.html#estadio">Estadio</a></li>
+          <li><a href="index.html#titulos">Títulos</a></li>
+          <li><a href="index.html#idolxs">Ídolos</a></li>
+          <li><a href="plantel.html">Plantel</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="plantel">
+    <div class="wrap">
+      <h2>Plantel profesional</h2>
+      <p>A continuación, se muestra una lista del plantel de la temporada actual. (Datos aproximados para la demostración)</p>
+      <div class="jugadores">
+        <div class="card jugador-card">
+          <img src="https://placehold.co/100x100/0033a0/ffffff?text=FOTO" alt="Foto de futbolista" />
+          <h3>Sebastián Sosa</h3>
+          <p>Arquero</p>
+        </div>
+        <div class="card jugador-card">
+          <img src="https://placehold.co/100x100/0033a0/ffffff?text=FOTO" alt="Foto de futbolista" />
+          <h3>Tomás Marchiori</h3>
+          <p>Arquero</p>
+        </div>
+        <div class="card jugador-card">
+          <img src="https://placehold.co/100x100/0033a0/ffffff?text=FOTO" alt="Foto de futbolista" />
+          <h3>Leonardo Jara</h3>
+          <p>Defensor</p>
+        </div>
+        <div class="card jugador-card">
+          <img src="https://placehold.co/100x100/0033a0/ffffff?text=FOTO" alt="Foto de futbolista" />
+          <h3>Valentín Gómez</h3>
+          <p>Defensor</p>
+        </div>
+        <div class="card jugador-card">
+          <img src="https://placehold.co/100x100/0033a0/ffffff?text=FOTO" alt="Foto de futbolista" />
+          <h3>Damián Fernández</h3>
+          <p>Defensor</p>
+        </div>
+        <div class="card jugador-card">
+          <img src="https://placehold.co/100x100/0033a0/ffffff?text=FOTO" alt="Foto de futbolista" />
+          <h3>Thiago Vecino</h3>
+          <p>Delantero</p>
+        </div>
+        <div class="card jugador-card">
+          <img src="https://placehold.co/100x100/0033a0/ffffff?text=FOTO" alt="Foto de futbolista" />
+          <h3>Francisco Pizzini</h3>
+          <p>Delantero</p>
+        </div>
+        <div class="card jugador-card">
+          <img src="https://placehold.co/100x100/0033a0/ffffff?text=FOTO" alt="Foto de futbolista" />
+          <h3>Matías Pellegrini</h3>
+          <p>Delantero</p>
+        </div>
+        <div class="card jugador-card">
+          <img src="https://placehold.co/100x100/0033a0/ffffff?text=FOTO" alt="Foto de futbolista" />
+          <h3>Claudio Aquino</h3>
+          <p>Mediocampista</p>
+        </div>
+        <div class="card jugador-card">
+          <img src="https://placehold.co/100x100/0033a0/ffffff?text=FOTO" alt="Foto de futbolista" />
+          <h3>Elías Cabrera</h3>
+          <p>Mediocampista</p>
+        </div>
+        <div class="card jugador-card">
+          <img src="https://placehold.co/100x100/0033a0/ffffff?text=FOTO" alt="Foto de futbolista" />
+          <h3>Álvaro Montoro</h3>
+          <p>Mediocampista</p>
+        </div>
+        <div class="card jugador-card">
+          <img src="https://placehold.co/100x100/0033a0/ffffff?text=FOTO" alt="Foto de futbolista" />
+          <h3>Braian Romero</h3>
+          <p>Delantero</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <small>Sitio de práctica · No oficial · Hecho para aprender</small>
+    </div>
+  </footer>
+
+  <script>
+    // ======= Menú móvil =======
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn?.addEventListener('click', () => {
+      const header = document.getElementById('header');
+      header.classList.toggle('mobile-open');
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+    });
+
+    // ======= Scroll suave para anclas =======
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (ev) => {
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(el){
+          ev.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

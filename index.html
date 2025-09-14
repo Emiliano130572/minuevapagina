@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Club Atlético Vélez Sarsfield</title>
+  <style>
+    :root{
+      --azul:#0033a0; /* azul Vélez aproximado */
+      --azul-osc:#081f49;
+      --celeste:#007ad0;
+      --blanco:#ffffff;
+      --gris:#f5f7fb;
+      --texto:#1e293b;
+      --acento:#00a3e0;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;color:var(--texto);background:var(--gris)}
+    a{color:inherit}
+    img{max-width:100%;height:auto;display:block}
+
+    /* ======= Barra superior ======= */
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(8px);
+      background:rgba(11,45,107,.7);
+      color:var(--blanco);
+      border-bottom:1px solid rgba(255,255,255,.15)
+    }
+    .wrap{max-width:1100px;margin:auto;padding:0 16px}
+    .top{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:10px;align-items:center}
+    .escudo{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--azul),var(--celeste));display:grid;place-items:center;color:var(--blanco);font-weight:700}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:18px}
+    nav a{padding:8px 10px;border-radius:10px;text-decoration:none;opacity:.95}
+    nav a:hover{background:rgba(255,255,255,.12)}
+    .menu-btn{display:none}
+
+    /* ======= Hero ======= */
+    .hero{
+      background:radial-gradient(1000px 300px at 50% -10%, #1f4fb6 0%, transparent 70%),
+                 linear-gradient(180deg,var(--azul),var(--azul-osc));
+      color:var(--blanco);
+      padding:64px 0 40px; text-align:center;
+    }
+    .hero h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:8px 0 10px}
+    .hero p{opacity:.95;margin:0 auto 18px;max-width:720px}
+    .cta{display:inline-flex;gap:10px;align-items:center;border:0;background:var(--acento);color:#00243d;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer}
+    .cta:active{transform:scale(.98)}
+
+    /* ======= Secciones ======= */
+    section{padding:48px 0}
+    h2{font-size:clamp(22px,3vw,30px);margin:0 0 12px;color:var(--azul)}
+    .grid{display:grid;gap:18px}
+    .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{
+      background:var(--blanco);border:1px solid #e7ecf3;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(8,31,73,.05)
+    }
+    .pill{display:inline-block;background:#e7f5ff;color:#084b83;border:1px solid #bee3f8;padding:4px 10px;border-radius:999px;font-size:12px}
+
+    /* ======= Lista de títulos ======= */
+    .titles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .titles li{background:var(--blanco);border:1px solid #e7ecf3;border-radius:12px;padding:10px;list-style:none}
+    .titles b{color:var(--azul)}
+
+    /* ======= Footer ======= */
+    footer{padding:28px 0;color:#e5ecff;background:var(--azul-osc);text-align:center}
+    footer a{color:#b9e6ff}
+
+    /* ======= Responsive ======= */
+    @media (max-width: 820px){
+      .cols-2{grid-template-columns:1fr}
+      nav ul{display:none}
+      .menu-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(255,255,255,.35);color:var(--blanco);border-radius:10px;padding:6px 10px}
+      .mobile-open nav ul{display:flex;flex-direction:column;gap:10px;padding:12px 0}
+      .top{flex-wrap:wrap;gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <!-- ======= Header ======= -->
+  <header id="header">
+    <div class="wrap top">
+      <div class="brand">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Escudo_del_Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield.svg" alt="Escudo de Vélez Sarsfield" class="escudo" style="background:none;width:40px;height:40px;border-radius:0"/>
+        <strong>Vélez Sarsfield</strong>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">☰ Menú</button>
+      <nav id="nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#historia">Historia</a></li>
+          <li><a href="#estadio">Estadio</a></li>
+          <li><a href="#titulos">Títulos</a></li>
+          <li><a href="#idolxs">Ídolos</a></li>
+          <li><a href="plantel.html">Plantel</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======= Hero ======= -->
+  <section class="hero" id="inicio" role="banner">
+    <div class="wrap">
+      <span class="pill">Sitio no oficial · Educativo</span>
+      <h1>Club Atlético Vélez Sarsfield</h1>
+      <p>
+        Página de ejemplo para práctica escolar. Contiene estructura HTML, estilos CSS y un poco de JavaScript
+        <em>todo dentro de un único archivo</em>.
+      </p>
+      <button class="cta" id="edadBtn">Calcular años del club</button>
+    </div>
+  </section>
+
+  <!-- ======= Historia ======= -->
+  <section id="historia">
+    <div class="wrap grid cols-2">
+      <article class="card">
+        <h2>Historia (resumen)</h2>
+        <p>
+          Fundado en 1910 en el barrio de Vélez Sarsfield (CABA), el club se consolidó como una de las instituciones
+          más importantes del fútbol argentino. A lo largo de su historia desarrolló múltiples disciplinas deportivas
+          y una reconocida estructura formativa.
+        </p>
+        <p>
+          En la década de 1990 logró hitos nacionales e internacionales que lo posicionaron a nivel continental.
+        </p>
+      </article>
+      <aside class="card" aria-labelledby="datos">
+        <h2 id="datos">Datos rápidos</h2>
+        <ul>
+          <li><b>Año de fundación:</b> 1910</li>
+          <li><b>Apodo:</b> El Fortín</li>
+          <li><b>Colores:</b> azul y blanco</li>
+          <li><b>Sede:</b> Ciudad Autónoma de Buenos Aires</li>
+        </ul>
+        <button class="cta" id="partidosBtn">Mostrar próximos partidos (demo)</button>
+        <div id="partidos" style="margin-top:10px"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======= Estadio ======= -->
+  <section id="estadio" style="background:linear-gradient(180deg,#eef4ff,#f8fbff)">
+    <div class="wrap grid cols-2">
+      <div class="card">
+        <h2>Estadio José Amalfitani</h2>
+        <p>
+          Conocido como "El Fortín", el Estadio José Amalfitani es sede de los partidos como local. Es un símbolo de la identidad velezana y uno de los escenarios tradicionales del fútbol argentino.</p>
+        <ul>
+          <li>Ubicación: Liniers, CABA</li>
+          <li>Uso: fútbol y eventos</li>
+        </ul>
+      </div>
+      <figure class="card">
+        <img src="https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=1400&q=60" alt="Cancha de fútbol iluminada de noche (imagen ilustrativa)" />
+        <figcaption style="font-size:12px;opacity:.7;margin-top:6px">Imagen ilustrativa (no oficial)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ======= Títulos ======= -->
+  <section id="titulos">
+    <div class="wrap">
+      <h2>Algunos títulos destacados</h2>
+      <ul class="titles" id="listaTitulos" aria-live="polite"></ul>
+    </div>
+  </section>
+
+  <!-- ======= Ídolos ======= -->
+  <section id="idolxs" style="background:linear-gradient(180deg,#f9fbff,#ffffff)">
+    <div class="wrap">
+      <h2>Ídolos y referentes (ejemplos)</h2>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+        <article class="card"><h3>José Luis Chilavert</h3><p>Arquero referente de la década del 90, figura en títulos internacionales.</p></article>
+        <article class="card"><h3>Omar Asad</h3><p>Autor del gol en la Intercontinental 1994.</p></article>
+        <article class="card"><h3>Carlos Bianchi (DT)</h3><p>Técnico del ciclo ganador 1993–1996.</p></article>
+      </div>
+      <p style="font-size:12px;opacity:.7;margin-top:10px">(Rellená con nombres reales si lo usás en clase)</p>
+    </div>
+  </section>
+
+  <!-- ======= Contacto ======= -->
+  <section id="contacto">
+    <div class="wrap grid cols-2">
+      <!-- Se ha actualizado la URL de Formspree con la proporcionada por el usuario -->
+      <form class="card" action="https://formspree.io/f/meolwoea" method="POST">
+        <h2>Contacto / Comentarios</h2>
+        <label>Nombre<br/><input type="text" required name="nombre" style="width:100%;padding:10px;border:1px solid #d9e1ee;border-radius:10px"/></label>
+        <br/>
+        <label>Correo electrónico<br/><input type="email" required name="_replyto" style="width:100%;padding:10px;border:1px solid #d9e1ee;border-radius:10px"/></label>
+        <br/>
+        <label>Mensaje<br/><textarea required name="mensaje" rows="4" style="width:100%;padding:10px;border:1px solid #d9e1ee;border-radius:10px"></textarea></label>
+        <br/>
+        <button class="cta" type="submit">Enviar</button>
+      </form>
+      <div class="card">
+        <h2>Acerca de esta página</h2>
+        <p>
+          Este sitio es un ejemplo educativo para aprender la **estructura** de una web: 
+          <strong>HTML</strong> (contenido), <strong>CSS</strong> (estilos) y <strong>JavaScript</strong> (interacción).
+        </p>
+        <ul>
+          <li>Un solo archivo: más fácil de entender en clase.</li>
+          <li>Secciones claras: Inicio, Historia, Estadio, Títulos, Ídolos, Contacto.</li>
+          <li>Accesibilidad básica: etiquetas semánticas y descripciones.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <small>Sitio de práctica · No oficial · Hecho para aprender</small>
+    </div>
+  </footer>
+
+  <script>
+    // ======= Utilidades =======
+    const $ = (sel, el=document) => el.querySelector(sel);
+
+    // ======= Menú móvil =======
+    const menuBtn = $('#menuBtn');
+    menuBtn?.addEventListener('click', () => {
+      const header = $('#header');
+      header.classList.toggle('mobile-open');
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+    });
+
+    // ======= Calcular años del club =======
+    $('#edadBtn')?.addEventListener('click', () => {
+      const fundacion = 1910;
+      const hoy = new Date();
+      const anios = hoy.getFullYear() - fundacion;
+      // Reemplazar alert con un mensaje en la página.
+      const mensaje = `Vélez Sarsfield tiene aproximadamente ${anios} años desde su fundación en ${fundacion}.`;
+      const heroSection = $('#inicio');
+      const mensajeEl = document.createElement('p');
+      mensajeEl.textContent = mensaje;
+      mensajeEl.style.cssText = 'color: #fff; background: rgba(0, 0, 0, 0.5); padding: 10px; border-radius: 8px; margin-top: 20px;';
+      heroSection.appendChild(mensajeEl);
+    });
+
+    // ======= Títulos (ejemplo cargado por JS) =======
+    const titulos = [
+      { nombre: 'Copa Intercontinental', anio: 1994 },
+      { nombre: 'Copa Libertadores', anio: 1994 },
+      { nombre: 'Copa Interamericana', anio: 1996 },
+      { nombre: 'Recopa Sudamericana', anio: 1997 },
+      { nombre: 'Primera División AFA (ej. Clausura 1993, Apertura 1995, Clausura 1996, Clausura 1998, Clausura 2005, Clausura 2009, Clausura 2011, Inicial 2012, Superfinal 2013)', anio: '' }
+    ];
+    const lista = $('#listaTitulos');
+    if(lista){
+      lista.innerHTML = titulos.map(t => `<li><b>${t.nombre}</b><div style="opacity:.7">${t.anio}</div></li>`).join('');
+    }
+
+    // ======= Próximos partidos (demo sin datos reales) =======
+    const partidosFicticios = [
+      { rival: 'Equipo A', fecha: 'Sáb 30/08', torneo: 'Liga (demo)' },
+      { rival: 'Equipo B', fecha: 'Mié 03/09', torneo: 'Copa (demo)' },
+      { rival: 'Equipo C', fecha: 'Dom 07/09', torneo: 'Amistoso (demo)' },
+    ];
+    $('#partidosBtn')?.addEventListener('click', () => {
+      const cont = $('#partidos');
+      if(!cont.dataset.open){
+        cont.dataset.open = '1';
+        cont.innerHTML = partidosFicticios.map(p => `
+          <div class="card" style="padding:10px;margin:6px 0">
+            <strong>${p.rival}</strong> · <span>${p.fecha}</span> · <em>${p.torneo}</em>
+          </div>
+        `).join('');
+      } else {
+        delete cont.dataset.open;
+        cont.innerHTML = '';
+      }
+    });
+
+    // ======= Formulario (eliminado, ahora Formspree se encarga) =======
+
+    // ======= Scroll suave para anclas =======
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (ev) => {
+        const id = a.getAttribute('href');
+        const el = $(id);
+        if(el){
+          ev.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
